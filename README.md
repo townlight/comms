@@ -26,4 +26,4 @@ Signed fresh hosted Windows tests verified Library and Elections publication. Th
 
 Communications 0.2.0 remains documented in [Townlight for Windows 1.10.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.10.0.1). Its [release acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md) covers the 311, Communications, and Parks workflows, including a scheduled portal post, controlled SMTP delivery and Records retrieval after the desktop closed.
 
-License: code AGPL-3.0-only with the TownLight Public Institution Exception; documentation CC BY 4.0.
+License: code Apache-2.0; documentation CC BY 4.0.

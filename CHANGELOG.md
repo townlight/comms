@@ -4,6 +4,7 @@ All notable changes to Townlight Communications are documented here.
 
 ## [0.2.1] - Townlight Windows 1.11.0.1
 
+- License note: versions already released keep the license they shipped with (AGPL-3.0-only); new versions are Apache-2.0 for code and CC BY 4.0 for documents.
 - Added approved Library and Elections source snapshots to the existing Communications workflow. Each source requires its own approval before the separate Communications review and approval.
 - Bound Elections publication to the approved title, body, official citation and source version. A correction uses the existing article URL and preserves immutable Records archives for prior revisions.
 - See [Townlight for Windows 1.11.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) for the signed installer and verification coverage.
