@@ -29,4 +29,4 @@
 - Preserve dependency direction: Townlight Core never depends on Townlight Communications.
 - DeepSeek1017 performs low-risk implementation; Codex coordinates integration and review.
 - Keep documentation, tests, and version surfaces synchronized with approved scope.
-- Code is AGPL-3.0-only with the TownLight Public Institution Exception; documentation is CC BY 4.0.
+- Code is Apache-2.0; documentation is CC BY 4.0.

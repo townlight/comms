@@ -37,6 +37,6 @@ h1{font:700 clamp(2.35rem,7vw,5.4rem)/.95 Georgia,serif;margin:.1em 0}.lede{font
     <article class="card"><h2>Dependency</h2><p>Pinned to <code>townlight_core==1.3.0.dev2</code>. Townlight Core remains dependency-only; it never imports from Townlight Communications.</p></article>
   </section>
 </main>
-<footer><p>AGPL-3.0 code. CC BY 4.0 docs. Run locally by the city.</p></footer>
+<footer><p>Code: Apache-2.0 · Documents: CC BY 4.0. Run locally by the city.</p></footer>
 </body>
 </html>"""
