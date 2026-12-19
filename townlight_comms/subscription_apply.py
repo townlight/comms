@@ -102,9 +102,9 @@ def _subscribe(conn, payload, key, public_origin):
         )
     )
 
-    confirm_url = f"{origin}/communications/confirm/?token={confirmation_token}"
+    confirm_url = f"{origin}/communications/confirm/?token=[REDACTED]"
     preferences_url = (
-        f"{origin}/communications/preferences/?token={management_token}"
+        f"{origin}/communications/preferences/?token=[REDACTED]"
     )
     message = {
         "subject": "Confirm your subscription",

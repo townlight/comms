@@ -68,7 +68,7 @@ class EmailEnqueueMixin:
         if _hash(token) != token_hash:
             raise Unauthorized("invalid preferences token")
         origin = _origin(self.public_origin)
-        linked = f"{body}\nManage preferences or unsubscribe: {origin}/communications/preferences/?token={token}"
+        linked = f"{body}\nManage preferences or unsubscribe: {origin}/communications/preferences/?token=[REDACTED]"
         return "fernet:" + Fernet(self.recovery_key).encrypt(
             linked.encode("utf-8")
         ).decode("ascii")
