@@ -1,8 +1,8 @@
 # Townlight Communications 0.2.1
 
-Townlight Communications 0.2.1 first shipped with [Townlight for Windows 1.11.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) and is included in [Townlight Windows 1.12.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1). It adds exact approved source snapshots for Library and Elections. The distribution is `townlight-comms`, the import is `townlight_comms`, and the dependency is Townlight Core 1.3.0.dev4 (`townlight-core==1.3.0.dev4`; Windows 1.11.0.1 shipped it with `townlight-core==1.3.0.dev2`). Follow the [Townlight staff integration guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) for module handoffs, backup, and recovery.
+Townlight Communications 0.2.1 first shipped with [Townlight for Windows 1.11.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) and is included in [Townlight for Windows 1.13.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1). It adds exact approved source snapshots for Library and Elections. The distribution is `townlight-comms`, the import is `townlight_comms`, and the dependency is Townlight Core 1.3.0.dev4 (`townlight-core==1.3.0.dev4`; Windows 1.11.0.1 shipped it with `townlight-core==1.3.0.dev2`). Follow the [Townlight staff integration guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) for module handoffs, backup, and recovery.
 
-This module is released as part of the Townlight Windows suite. For the current release, see [Townlight Windows 1.12.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1).
+This module is released as part of the Townlight Windows suite. For the current release, see [Townlight for Windows 1.13.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1).
 
 The canonical application is the Communications workspace in the Townlight Windows staff shell, using existing administrator, city-staff and clerk roles, plus a separate Records permission for archive access. The repository's standalone `main.py` remains a prototype for draft helpers. It is not a secured workflow server, and its commands are not production deployment instructions.
 
@@ -24,7 +24,7 @@ The Records archive stores actual published bytes and receipts and returns a rea
 
 ## Installed verification
 
-Signed fresh hosted Windows tests verified Library and Elections publication. The same tests verified that the corrected Elections article kept the article URL. On two physical PCs, the Library article reached the public portal, a matching email reached the controlled SMTP receiver, and the exact Records archive verified after the desktop closed. The full two-PC workflow, Elections upgrade approval, and the subsequent profile-preserving uninstall remained incomplete.
+Signed fresh hosted Windows installation of Townlight for Windows 1.13.0.1 passed for the Utilities, Library and Elections workflows, website publication, backup and recovery. Hosted upgrades from 1.10.0.1 and 1.12.0.1 passed (run 50713111776 for 1.12.0.1). An upgrade from 1.11.0.1 was not checked. After the strict runs, uninstall kept every city data file unchanged. Hosted tests use synthetic data and a test portal, not real city data.
 
 Communications 0.2.0 remains documented in [Townlight for Windows 1.10.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.10.0.1). Its [release acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md) covers the 311, Communications, and Parks workflows, including a scheduled portal post, controlled SMTP delivery and Records retrieval after the desktop closed.
 
