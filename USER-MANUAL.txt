@@ -2,11 +2,11 @@
 
 ## Status and scope
 
-Townlight Communications 0.2.1 first shipped with Townlight for Windows 1.11.0.1 (https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) and is included in Townlight for Windows 1.13.0.1 (https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1). It adds exact approved source snapshots for Library and Elections. The distribution is `townlight-comms`, the import is `townlight_comms`, and the dependency is Townlight Core 1.3.0.dev4 (`townlight-core==1.3.0.dev4`; Windows 1.11.0.1 shipped it with `townlight-core==1.3.0.dev2`). Follow the Townlight staff integration guide (https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) for module handoffs, backup, and recovery.
+Townlight Communications 0.2.1 first shipped with Townlight for Windows 1.11.0.1 (https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) and is included in Townlight for Windows 1.13.0.1 (https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1). It adds exact approved source snapshots for Library and Elections. The dependency is Townlight Core 1.3.0.dev4. Follow the Townlight staff integration guide (https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) for module handoffs, backup, and recovery.
 
 This module is released as part of the Townlight Windows suite. For the current release, see Townlight for Windows 1.13.0.1 (https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1).
 
-The canonical application is the Communications workspace in the Townlight Windows staff shell with existing roles: local-admin and city-staff have all active profile-module capabilities plus Records; clerk has Meetings, Notice, Access, 311, Communications and Parks workflow access, but not Records, Code or Data; records-staff has Records only; code-staff has Code only. Aggregate Data approval uses local-admin. Records archive handoff and retrieval use the separate Records permission. The standalone `main.py` in this repository remains a prototype for draft helpers; it is not a secured workflow server or production deployment procedure.
+The canonical application is the Communications workspace in the Townlight Windows staff shell with existing roles: local-admin and city-staff have all active profile-module capabilities plus Records; clerk has Meetings, Notice, Access, 311, Communications and Parks workflow access, but not Records, Code or Data; records-staff has Records only; code-staff has Code only. Aggregate Data approval uses local-admin. Records archive handoff and retrieval use the separate Records permission. 
 
 ## Staff workflow
 
@@ -48,7 +48,7 @@ flowchart LR
   Worker --> SMTP["City SMTP shared with 311"]
 ```
 
-The desktop runtime is `/desktop/v1/communications`, protected by native staff authentication. Browser requests use a fixed native command allowlist and cannot choose arbitrary URLs. Portal inbound operations use encrypted authenticated inbox and pump patterns; the desktop service remains private. Production uses a real PostgreSQL schema with explicit migration; SQLite translation is for tests, and production bootstrap is false. Revisions are immutable and approval binds the exact public-content hash. Optimistic revisions and database transactions prevent lost updates from concurrent edits. Plain text is stored and escaped paragraphs are rendered; HTML is not trusted.
+The desktop runtime is `/desktop/v1/communications`, protected by native staff authentication. Browser requests use a fixed native command allowlist and cannot choose arbitrary URLs. Portal inbound operations use encrypted authenticated inbox and pump patterns; the desktop service remains private. Production uses a real PostgreSQL schema with explicit migration. Revisions are immutable and approval binds the exact public-content hash. Optimistic revisions and database transactions prevent lost updates from concurrent edits. Plain text is stored and escaped paragraphs are rendered; HTML is not trusted.
 
 Source eligibility is checked at runtime against the owning module; user-supplied flags cannot authorize publication. The email outbox has durable state separate from 311, and subscriber tokens are hashed and private. The host service owns portal credentials and origin configuration.
 
