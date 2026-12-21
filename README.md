@@ -22,7 +22,9 @@ Website publication uses the host-configured portal credential and origin. Norma
 
 The Records archive stores actual published bytes and receipts and returns a real identifier. It requires the separate Records role permission.
 
-## Installed verification
+## Windows 1.13.0.1 current release
+
+Townlight for Windows 1.13.0.1 is the current signed public beta. See the [release notes](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) and [acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md).
 
 Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.
 
