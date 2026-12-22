@@ -1,8 +1,8 @@
 # Townlight Communications 0.2.1
 
-Townlight Communications 0.2.1 first shipped with Townlight for Windows 1.11.0.1 (https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) and is included in Townlight for Windows 1.13.0.1 (https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1). It adds exact approved source snapshots for Library and Elections. The distribution is townlight-comms, the import is townlight_comms, and the dependency is Townlight Core 1.3.0.dev4 (townlight-core==1.3.0.dev4). Follow the Townlight staff integration guide (https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) for module handoffs, backup, and recovery.
+Townlight Communications 0.2.1 first shipped with Townlight for Windows 1.11.0.1 (https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) and is included in Townlight for Windows 1.13.0.2 (https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2). It adds exact approved source snapshots for Library and Elections. The distribution is townlight-comms, the import is townlight_comms, and the dependency is Townlight Core 1.3.0.dev4 (townlight-core==1.3.0.dev4). Follow the Townlight staff integration guide (https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) for module handoffs, backup, and recovery.
 
-This module is released as part of the Townlight Windows suite. For the current release, see Townlight for Windows 1.13.0.1 (https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1).
+This module is released as part of the Townlight Windows suite. For the current release, see Townlight for Windows 1.13.0.2 (https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2).
 
 The canonical application is the Communications workspace in the Townlight Windows staff shell, using existing administrator, city-staff and clerk roles, plus a separate Records permission for archive access. 
 
@@ -22,11 +22,11 @@ Website publication uses the host-configured portal credential and origin. Norma
 
 The Records archive stores actual published bytes and receipts and returns a real identifier. It requires the separate Records role permission.
 
-## Windows 1.13.0.1 current release
+## Windows 1.13.0.2 current release
 
-Townlight for Windows 1.13.0.1 is the current signed public beta. See the [release notes](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) and [acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md).
+Townlight for Windows 1.13.0.2 is the current signed public beta. See the [release notes](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2) and [acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/ACCEPTANCE-Windows-1.13.0.2.md).
 
-Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.
+Townlight for Windows 1.13.0.2 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1, 1.12.0.1 and 1.13.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.
 
 Communications 0.2.0 remains documented in Townlight for Windows 1.10.0.1 (https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.10.0.1). Its release acceptance record (https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md) covers the 311, Communications, and Parks workflows, including a scheduled portal post, controlled SMTP delivery and Records retrieval after the desktop closed.
 
