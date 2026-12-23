@@ -27,7 +27,7 @@
 ## Architecture and workflow
 
 - Preserve dependency direction: Townlight Core never depends on Townlight Communications.
-- DeepSeek1017 performs low-risk implementation; Codex coordinates integration and review.
+- This project sets no fixed model for any job. The lead session decides how to do the work. If Scott names a model, use that model.
 - Keep documentation, tests, and version surfaces synchronized with approved scope.
 - Code is Apache-2.0; documentation is CC BY 4.0.
 
