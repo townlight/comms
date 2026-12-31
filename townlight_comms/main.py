@@ -2,13 +2,13 @@
 
 import os
 
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from townlight_core import __version__ as TOWNLIGHT_CORE_VERSION
 
 from townlight_comms import __version__
-from townlight_comms.agent_ready import mount_comms_agent_ready
+from townlight_comms.agent_ready import mount_comms_agent_ready, require_agent_operator
 from townlight_comms.audience_variants import draft_audience_variant
 from townlight_comms.faq import generate_faq
 from townlight_comms.meeting_summary import draft_meeting_summary
@@ -112,7 +112,8 @@ def public_townlight_comms_page() -> str:
 
 
 @app.post("/api/v1/townlight_comms/source-review")
-def source_review(request: SourceReviewRequest) -> dict[str, object]:
+def source_review(request: SourceReviewRequest, http_request: Request) -> dict[str, object]:
+    _require_draft_staff_key(http_request)
     if _draft_database_url() is not None:
         stored = _get_draft_repository().create_source_review(
             source_titles=request.source_titles,
@@ -130,7 +131,8 @@ def source_review(request: SourceReviewRequest) -> dict[str, object]:
 
 
 @app.get("/api/v1/townlight_comms/source-review/{review_id}")
-def get_source_review(review_id: str) -> dict[str, object]:
+def get_source_review(review_id: str, http_request: Request) -> dict[str, object]:
+    _require_draft_staff_key(http_request)
     if _draft_database_url() is None:
         raise HTTPException(
             status_code=503,
@@ -152,7 +154,8 @@ def get_source_review(review_id: str) -> dict[str, object]:
 
 
 @app.post("/api/v1/townlight_comms/meeting-summary")
-def meeting_summary(request: MeetingSummaryRequest) -> dict[str, object]:
+def meeting_summary(request: MeetingSummaryRequest, http_request: Request) -> dict[str, object]:
+    _require_draft_staff_key(http_request)
     if _draft_database_url() is not None:
         stored = _get_draft_repository().create_meeting_summary(
             meeting_title=request.meeting_title,
@@ -174,7 +177,8 @@ def meeting_summary(request: MeetingSummaryRequest) -> dict[str, object]:
 
 
 @app.get("/api/v1/townlight_comms/meeting-summary/{summary_id}")
-def get_meeting_summary(summary_id: str) -> dict[str, object]:
+def get_meeting_summary(summary_id: str, http_request: Request) -> dict[str, object]:
+    _require_draft_staff_key(http_request)
     if _draft_database_url() is None:
         raise HTTPException(
             status_code=503,
@@ -230,6 +234,13 @@ def audience_variant(request: AudienceVariantRequest) -> dict[str, object]:
 
 def _draft_database_url() -> str | None:
     return os.environ.get("TOWNLIGHT_COMMS_DRAFT_DB_URL")
+
+
+def _require_draft_staff_key(http_request: Request) -> None:
+    """Require the operator staff key on draft routes when a database is configured."""
+    if _draft_database_url() is None:
+        return
+    require_agent_operator(http_request)
 
 
 def _get_draft_repository() -> CommunicationsDraftRepository:

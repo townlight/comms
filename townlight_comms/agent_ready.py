@@ -82,7 +82,9 @@ _LLMS_STATUS_SECTION = (
     "`GET /api/v1/townlight_comms/source-review/{review_id}`, "
     "`POST /api/v1/townlight_comms/meeting-summary` "
     "[persists a draft when `TOWNLIGHT_COMMS_DRAFT_DB_URL` is configured], "
-    "`GET /api/v1/townlight_comms/meeting-summary/{summary_id}`) keep working.\n"
+    "`GET /api/v1/townlight_comms/meeting-summary/{summary_id}`) keep working; when "
+    "`TOWNLIGHT_COMMS_DRAFT_DB_URL` is configured, those four routes require the operator "
+    "staff key.\n"
     "- Public rate limiting uses one shared per-client bucket across discovery (`/llms.txt`, "
     "`/api/v1/public/openapi.json`) and the public routes (`/`, `/townlight_comms`, and the "
     "public communications helper POST routes).\n"
@@ -224,7 +226,7 @@ def _make_llms_wrapper(original: Any) -> Any:
         text = text.replace(
             "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.",
             "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.\n"
-            "- Persisted source review and meeting summary draft routes (`POST /api/v1/townlight_comms/source-review`, `GET /api/v1/townlight_comms/source-review/{review_id}`, `POST /api/v1/townlight_comms/meeting-summary`, `GET /api/v1/townlight_comms/meeting-summary/{summary_id}`): agent tokens are blocked on all four. These routes do not check for a login.\n"
+            "- Persisted source review and meeting summary draft routes (`POST /api/v1/townlight_comms/source-review`, `GET /api/v1/townlight_comms/source-review/{review_id}`, `POST /api/v1/townlight_comms/meeting-summary`, `GET /api/v1/townlight_comms/meeting-summary/{summary_id}`): agent tokens are blocked on all four. When `TOWNLIGHT_COMMS_DRAFT_DB_URL` is configured, all four require the operator staff key (`X-Townlight-Comms-Staff-Key` matching `TOWNLIGHT_COMMS_STAFF_API_KEY` plus `X-Townlight-Comms-Role: staff`).\n"
             "- API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`) are blocked for agent Bearer tokens.",
         )
         for route in _PUBLIC_POST_ROUTES:

@@ -43,7 +43,7 @@
     "audit_endpoint": "/api/v1/agent/audit"
   },
   "human_only_gates": [
-    "Persisted source review and meeting summary draft routes (POST /api/v1/townlight_comms/source-review, GET /api/v1/townlight_comms/source-review/{review_id}, POST /api/v1/townlight_comms/meeting-summary, GET /api/v1/townlight_comms/meeting-summary/{summary_id}): agent tokens are blocked on all four; these routes do not check for a login",
+    "Persisted source review and meeting summary draft routes (POST /api/v1/townlight_comms/source-review, GET /api/v1/townlight_comms/source-review/{review_id}, POST /api/v1/townlight_comms/meeting-summary, GET /api/v1/townlight_comms/meeting-summary/{summary_id}): agent tokens are blocked on all four; when TOWNLIGHT_COMMS_DRAFT_DB_URL is configured, all four routes require the X-Townlight-Comms-Staff-Key staff key matching TOWNLIGHT_COMMS_STAFF_API_KEY plus X-Townlight-Comms-Role: staff",
     "Agent Access policy, token, and audit administration (/api/v1/agent/policy, /api/v1/agent/tokens, /api/v1/agent/audit); requires the X-Townlight-Comms-Staff-Key staff key",
     "API docs (/openapi.json, /docs, /redoc, /favicon.ico, /docs/oauth2-redirect); agent tokens blocked"
   ]

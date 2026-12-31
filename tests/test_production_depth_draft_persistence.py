@@ -40,23 +40,36 @@ def test_repository_persists_source_review_and_meeting_summary(tmp_path: Path) -
     db_path.unlink()
 
 
+OPERATOR_HEADERS = {
+    "X-Townlight-Comms-Staff-Key": "test-comms-staff-key",
+    "X-Townlight-Comms-Role": "staff",
+}
+
+
 def test_draft_persistence_api_round_trip(monkeypatch, tmp_path: Path) -> None:
     db_path = tmp_path / "townlight_comms-api.db"
+    monkeypatch.setenv("TOWNLIGHT_COMMS_STAFF_API_KEY", "test-comms-staff-key")
     monkeypatch.setenv("TOWNLIGHT_COMMS_DRAFT_DB_URL", f"sqlite+pysqlite:///{db_path.as_posix()}")
     _dispose_draft_repository()
 
     created_review = client.post(
         "/api/v1/townlight_comms/source-review",
+        headers=OPERATOR_HEADERS,
         json={"source_titles": ["Council packet"], "citations": ["packet p. 2"]},
     )
     review_id = created_review.json()["review_id"]
-    fetched_review = client.get(f"/api/v1/townlight_comms/source-review/{review_id}")
+    fetched_review = client.get(
+        f"/api/v1/townlight_comms/source-review/{review_id}", headers=OPERATOR_HEADERS
+    )
     created_summary = client.post(
         "/api/v1/townlight_comms/meeting-summary",
+        headers=OPERATOR_HEADERS,
         json={"meeting_title": "Council", "actions": ["approved item 4"], "citations": ["minutes p. 3"]},
     )
     summary_id = created_summary.json()["summary_id"]
-    fetched_summary = client.get(f"/api/v1/townlight_comms/meeting-summary/{summary_id}")
+    fetched_summary = client.get(
+        f"/api/v1/townlight_comms/meeting-summary/{summary_id}", headers=OPERATOR_HEADERS
+    )
 
     _dispose_draft_repository()
     monkeypatch.delenv("TOWNLIGHT_COMMS_DRAFT_DB_URL")
@@ -86,10 +99,13 @@ def test_get_source_review_without_persistence_returns_actionable_503(monkeypatc
 
 def test_get_meeting_summary_missing_id_returns_actionable_404(monkeypatch, tmp_path: Path) -> None:
     db_path = tmp_path / "townlight_comms-missing.db"
+    monkeypatch.setenv("TOWNLIGHT_COMMS_STAFF_API_KEY", "test-comms-staff-key")
     monkeypatch.setenv("TOWNLIGHT_COMMS_DRAFT_DB_URL", f"sqlite+pysqlite:///{db_path.as_posix()}")
     _dispose_draft_repository()
 
-    response = client.get("/api/v1/townlight_comms/meeting-summary/missing")
+    response = client.get(
+        "/api/v1/townlight_comms/meeting-summary/missing", headers=OPERATOR_HEADERS
+    )
 
     _dispose_draft_repository()
     monkeypatch.delenv("TOWNLIGHT_COMMS_DRAFT_DB_URL")
