@@ -29,6 +29,7 @@
 - Preserve dependency direction: Townlight Core never depends on Townlight Communications.
 - This project sets no fixed model for any job. The lead session decides how to do the work. If Scott names a model, use that model.
 - Keep documentation, tests, and version surfaces synchronized with approved scope.
+- Agent-Ready Standard v1.0 changes must keep `install-manifest.json`, `docs/AGENT-API.md`, `docs/llms.txt`, live `/llms.txt`, and `tests/test_agent_ready.py` in sync, and must pass the `agent-manifest` CI job.
 - Code is Apache-2.0; documentation is CC BY 4.0.
 
 ## CHECK TESTS TWICE RULE (Scott, Dec 10 2026) - every project, every agent, every time

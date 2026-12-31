@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from townlight_core import __version__ as TOWNLIGHT_CORE_VERSION
 
 from townlight_comms import __version__
+from townlight_comms.agent_ready import mount_comms_agent_ready
 from townlight_comms.audience_variants import draft_audience_variant
 from townlight_comms.faq import generate_faq
 from townlight_comms.meeting_summary import draft_meeting_summary
@@ -276,3 +277,6 @@ def _stored_meeting_summary_response(stored: StoredMeetingSummary) -> dict[str, 
         "boundary": stored.boundary,
         "created_at": stored.created_at.isoformat(),
     }
+
+
+mount_comms_agent_ready(app)
