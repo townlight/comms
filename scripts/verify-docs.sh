@@ -19,6 +19,11 @@ required=(
   docs/MILESTONES.md
   docs/RECONCILIATION.md
   docs/github-discussions-seed.md
+  docs/AGENT-API.md
+  docs/llms.txt
+  install-manifest.json
+  townlight_comms/agent_ready.py
+  tests/test_agent_ready.py
 )
 
 echo "==> Required-artifact check"

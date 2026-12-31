@@ -2,6 +2,19 @@
 
 All notable changes to Townlight Communications are documented here.
 
+## [Unreleased]
+
+### Added
+
+- Added ForkCommons Agent-Ready Standard v1.0 support on unreleased `main` (Level 3): `/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`, operator-managed public-agent policy and per-client rate limit, scoped delegated Bearer tokens, `POST /api/v1/agent/mcp` with the `comms_health` tool, and a bounded persisted audit log.
+- Added `install-manifest.json` (Level 1 for the signed Windows `townlight-windows-v1.13.0.3` release; `unreleased_main_level` 3), `docs/AGENT-API.md`, and `docs/llms.txt`.
+- Human-only gates block delegated agent Bearer tokens on the persisted source review and meeting summary draft routes, Agent Access controls, and API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`).
+
+### Changed
+
+- Updated the Townlight Core dependency pin to `townlight-core==1.3.0.dev5`.
+- Documented that the persisted draft POST routes do not check for a login and that Agent Access administration requires the `X-Townlight-Comms-Staff-Key` staff key.
+
 ## [0.2.1] - Townlight Windows 1.11.0.1
 
 - License note: versions already released keep the license they shipped with (AGPL-3.0-only); new versions are Apache-2.0 for code and CC BY 4.0 for documents.
