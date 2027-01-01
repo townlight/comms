@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-Townlight Communications 0.2.1 first shipped with [Townlight for Windows 1.11.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) and is included in [Townlight for Windows 1.13.0.3](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3). It adds exact approved source snapshots for Library and Elections. On unreleased `main`, the dependency is Townlight Core 1.3.0.dev6. Windows 1.13.0.3 ships Townlight Core 1.3.0.dev4. Follow the [Townlight staff integration guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) for module handoffs, backup, and recovery.
+Townlight Communications 0.2.1 first shipped with [Townlight for Windows 1.11.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) and is included in [Townlight for Windows 1.13.0.3](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3). It adds exact approved source snapshots for Library and Elections. On unreleased `main`, the dependency is Townlight Core 1.3.0.dev7. Windows 1.13.0.3 ships Townlight Core 1.3.0.dev4. Follow the [Townlight staff integration guide](https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md) for module handoffs, backup, and recovery.
 
 This module is released as part of the Townlight Windows suite. For the current release, see [Townlight for Windows 1.13.0.3](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3).
 
