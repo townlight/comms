@@ -12,8 +12,8 @@ All notable changes to Townlight Communications are documented here.
 
 ### Changed
 
-- Updated the Townlight Core dependency pin to `townlight-core==1.3.0.dev5`.
-- Documented that the persisted draft POST routes do not check for a login and that Agent Access administration requires the `X-Townlight-Comms-Staff-Key` staff key.
+- Updated the Townlight Core dependency pin to `townlight-core==1.3.0.dev6`.
+- Added a staff-key check (`X-Townlight-Comms-Staff-Key` matching `TOWNLIGHT_COMMS_STAFF_API_KEY` plus `X-Townlight-Comms-Role: staff`) on the four persisted source review and meeting summary draft routes when `TOWNLIGHT_COMMS_DRAFT_DB_URL` is configured; stateless draft calls remain unchanged. Agent Access administration requires the same staff key.
 
 ## [0.2.1] - Townlight Windows 1.11.0.1
 
