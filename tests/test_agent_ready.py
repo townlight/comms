@@ -199,7 +199,7 @@ def test_discovery_endpoints_and_public_openapi() -> None:
     assert "do not check for a login" not in static_llms
     assert "## Operator Control Surface Status" in static_llms
     assert "townlight_core_version" in static_api
-    assert "1.3.0.dev6" in static_api
+    assert "1.3.0.dev7" in static_api
     assert "TOWNLIGHT_COMMS_STAFF_API_KEY" in static_api
     assert "townlight-comms.json" in static_api
 
