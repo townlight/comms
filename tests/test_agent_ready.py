@@ -533,6 +533,60 @@ def test_draft_persistence_is_human_only_with_database_configured(
             "/api/v1/townlight_comms/source-review/r-001"
         )
         assert no_key_get.status_code == 403, no_key_get.text
+        no_key_summary_get = unauthenticated_client.get(
+            "/api/v1/townlight_comms/meeting-summary/s-001"
+        )
+        assert no_key_summary_get.status_code == 403, no_key_summary_get.text
+        wrong_role = {
+            "X-Townlight-Comms-Staff-Key": "test-comms-staff-key",
+            "X-Townlight-Comms-Role": "viewer",
+        }
+        wrong_key = {
+            "X-Townlight-Comms-Staff-Key": "wrong-key",
+            "X-Townlight-Comms-Role": "staff",
+        }
+        for bad_headers in (wrong_role, wrong_key):
+            assert unauthenticated_client.post(
+                "/api/v1/townlight_comms/source-review",
+                headers=bad_headers,
+                json=SOURCE_REVIEW_PAYLOAD,
+            ).status_code == 403
+            assert unauthenticated_client.post(
+                "/api/v1/townlight_comms/meeting-summary",
+                headers=bad_headers,
+                json=MEETING_SUMMARY_PAYLOAD,
+            ).status_code == 403
+            assert unauthenticated_client.get(
+                "/api/v1/townlight_comms/source-review/r-001",
+                headers=bad_headers,
+            ).status_code == 403
+            assert unauthenticated_client.get(
+                "/api/v1/townlight_comms/meeting-summary/s-001",
+                headers=bad_headers,
+            ).status_code == 403
+        saved_key = os.environ.pop("TOWNLIGHT_COMMS_STAFF_API_KEY", None)
+        try:
+            assert unauthenticated_client.post(
+                "/api/v1/townlight_comms/source-review",
+                headers=OPERATOR_HEADERS,
+                json=SOURCE_REVIEW_PAYLOAD,
+            ).status_code == 503
+            assert unauthenticated_client.post(
+                "/api/v1/townlight_comms/meeting-summary",
+                headers=OPERATOR_HEADERS,
+                json=MEETING_SUMMARY_PAYLOAD,
+            ).status_code == 503
+            assert unauthenticated_client.get(
+                "/api/v1/townlight_comms/source-review/r-001",
+                headers=OPERATOR_HEADERS,
+            ).status_code == 503
+            assert unauthenticated_client.get(
+                "/api/v1/townlight_comms/meeting-summary/s-001",
+                headers=OPERATOR_HEADERS,
+            ).status_code == 503
+        finally:
+            if saved_key is not None:
+                os.environ["TOWNLIGHT_COMMS_STAFF_API_KEY"] = saved_key
         repository = CommunicationsDraftRepository(db_url=db_url)
         try:
             with repository.engine.begin() as connection:
@@ -851,10 +905,27 @@ def test_trailing_slash_root_path_enforces_public_policy_rate_limit_and_mcp() ->
         response = prefixed.get(path)
         assert response.status_code == 403, (path, response.text)
         assert response.json()["error"]["code"] == "public_agents_disabled"
+    for exempt_path in ("/comms//health", "/comms//robots.txt"):
+        exempt = prefixed.get(exempt_path)
+        assert exempt.status_code == 200, (exempt_path, exempt.text)
     for path, payload in PUBLIC_POST_ROUTES.items():
         response = prefixed.post("/comms/" + path, json=payload)
         assert response.status_code == 403, (path, response.text)
         assert response.json()["error"]["code"] == "public_agents_disabled"
+    agent_headers = {"Authorization": f"Bearer {token}"}
+    assert prefixed.post(
+        "/comms//api/v1/townlight_comms/source-review",
+        headers=agent_headers,
+        json=SOURCE_REVIEW_PAYLOAD,
+    ).status_code == 403
+    assert prefixed.get(
+        "/comms//api/v1/townlight_comms/meeting-summary/s-001",
+        headers=agent_headers,
+    ).status_code == 403
+    assert prefixed.get(
+        "/api/v1/townlight_comms/meeting-summary/s-001%0A",
+        headers=agent_headers,
+    ).status_code == 403
 
     mcp = prefixed.post(
         "/comms//api/v1/agent/mcp",
@@ -924,3 +995,18 @@ def test_odd_root_path_values_enforce_public_policy_and_rate_limit() -> None:
         second = client.get("/townlight_comms")
         assert second.status_code == 429, (root_path, second.text)
         assert second.json()["error"]["code"] == "public_rate_limited"
+
+
+def test_blank_draft_db_url_treated_as_unconfigured(monkeypatch: pytest.MonkeyPatch) -> None:
+    client = _client("198.51.100.81")
+    for blank in ("", "   "):
+        monkeypatch.setenv("TOWNLIGHT_COMMS_DRAFT_DB_URL", blank)
+        _dispose_draft_repository()
+        get_resp = client.get("/api/v1/townlight_comms/meeting-summary/s-001")
+        assert get_resp.status_code == 503, (blank, get_resp.text)
+        post_resp = client.post(
+            "/api/v1/townlight_comms/meeting-summary",
+            json=MEETING_SUMMARY_PAYLOAD,
+        )
+        assert post_resp.status_code == 200, (blank, post_resp.text)
+        assert post_resp.json()["summary_id"] is None

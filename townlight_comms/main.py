@@ -233,7 +233,11 @@ def audience_variant(request: AudienceVariantRequest) -> dict[str, object]:
 
 
 def _draft_database_url() -> str | None:
-    return os.environ.get("TOWNLIGHT_COMMS_DRAFT_DB_URL")
+    raw = os.environ.get("TOWNLIGHT_COMMS_DRAFT_DB_URL")
+    if raw is None:
+        return None
+    cleaned = raw.strip()
+    return cleaned or None
 
 
 def _require_draft_staff_key(http_request: Request) -> None:
